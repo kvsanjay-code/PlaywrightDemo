@@ -9,7 +9,7 @@
  *   - Pass null    → explicitly omit the field from the payload (e.g. no departureDate)
  */
 
-import { PrintIndicator, ProductLine, EuPlaceOfDestinationDetail } from 'src/interfaces';
+import { PrintIndicator, ProductLine, EuPlaceOfDestinationDetail, Attachment } from 'src/interfaces';
 
 /**
  * Wraps a type to also allow null, which signals "omit this field from the payload".
@@ -52,6 +52,8 @@ export interface PayloadOverrides {
   additionalProductLines?: ProductLine[];
   /** Fully overrides line 1, bypassing commodity defaults and the individual field overrides above entirely. */
   productLineOverride?: ProductLine;
+  // Document attachments
+  attachments?: Nullable<Attachment[]>;
 }
 
 /**

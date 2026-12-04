@@ -6,7 +6,7 @@
  * that accept a CommodityDefaults so each commodity can supply its own values.
  */
 
-import { ExportDetails, ProductLines, PrintIndicator, LodgeRexPayload, OrderRexPayload, AmendRexPayload, ReplaceCertificatePayload, EuTransit, EuPlaceOfDestinationDetail, MeatProductLineDetails } from 'src/interfaces';
+import { ExportDetails, ProductLines, PrintIndicator, LodgeRexPayload, OrderRexPayload, AmendRexPayload, ReplaceCertificatePayload, EuTransit, EuPlaceOfDestinationDetail, MeatProductLineDetails, Attachment } from 'src/interfaces';
 import { randomExporterReference, futureDateISO, RexState, toIdentification } from 'src/helpers';
 import { config } from 'src/config/environment';
 import { PayloadOverrides, o } from './payload-overrides';
@@ -133,6 +133,11 @@ function buildDefaultExportDetails(d: CommodityDefaults, overrides: PayloadOverr
 type AmendOverrides = PayloadOverrides & { amendmentReason?: string | null; submitAmendmentRequest?: string | null };
 type ReplaceOverrides = PayloadOverrides & { reason?: string | null };
 
+/** Wraps overrides.attachments into the {attachment: [...]} shape the SOAP payloads expect, or undefined if none given. */
+function buildAttachments(overrides: PayloadOverrides): { attachment: Attachment[] } | undefined {
+  return overrides.attachments ? { attachment: overrides.attachments } : undefined;
+}
+
 export function createCommodityBuilders(d: CommodityDefaults) {
   return {
     buildDefaultOrderPayload(overrides: PayloadOverrides = {}): OrderRexPayload {
@@ -140,6 +145,7 @@ export function createCommodityBuilders(d: CommodityDefaults) {
       return {
         exportDetails: buildDefaultExportDetails(d, overrides),
         productLines:  buildDefaultProductLines(d, overrides, transportMode),
+        attachments:   buildAttachments(overrides),
       };
     },
 
@@ -153,6 +159,7 @@ export function createCommodityBuilders(d: CommodityDefaults) {
           certificatePrintControls: { certificatePrintIndicator: printIndicator },
         },
         productLines:   buildDefaultProductLines(d, overrides, transportMode),
+        attachments:    buildAttachments(overrides),
       };
     },
 
@@ -166,6 +173,7 @@ export function createCommodityBuilders(d: CommodityDefaults) {
           certificatePrintControls: { certificatePrintIndicator: printIndicator },
         },
         productLines:       buildDefaultProductLines(d, overrides, transportMode),
+        attachments:        buildAttachments(overrides),
         amendmentReason:    o(undefined, overrides.amendmentReason)        ?? undefined,
         submitAmendmentRequest: o(undefined, overrides.submitAmendmentRequest) ?? undefined,
       };
@@ -186,6 +194,7 @@ export function createCommodityBuilders(d: CommodityDefaults) {
             certificatePrintControls: { certificatePrintIndicator: printIndicator },
           },
           productLines:       buildDefaultProductLines(d, overrides, transportMode),
+          attachments:        buildAttachments(overrides),
         },
       };
     },

@@ -1522,5 +1522,19 @@ Asked clarifying questions on TC12-14 product/destination and whether TC15/16 ar
     </div>
 
   </div>
+
+  <div class="session">
+    <div class="session-date">Session: Add attachments support to payload overrides (2026-12-04)</div>
+
+    <div class="message user">
+      <div class="avatar">You</div>
+      <div class="bubble">I want payload.ts should have attachments</div>
+    </div>
+    <div class="message assistant">
+      <div class="avatar">Claude</div>
+      <div class="bubble">Added PayloadOverrides.attachments?: Nullable&lt;Attachment[]&gt; (test-data/payload-overrides.ts). Wired a buildAttachments() helper into all four builders in test-data/rex-defaults.ts — top-level for ORDER/LODGE/AMEND, nested inside rexDetails for REPLACE (matching where the SOAP schema puts it in each payload type). Gave an example payload.ts usage. tsc --noEmit clean.</div>
+    </div>
+
+  </div>
 </body>
 </html>
